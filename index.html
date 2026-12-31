@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Ghost Scan</title>
+<meta name="description" content="Ghost Scan checks a player's Windows PC once for Minecraft cheats, after they enter a pin from staff and agree.">
+<meta property="og:title" content="Ghost Scan">
+<meta property="og:description" content="One pin, one full scan for Minecraft cheats, one report for staff.">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Pixelify+Sans:wght@500;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+h1,h2,h3,dt,b{font-variant-ligatures:none!important}
+body{margin:0;color-scheme:dark;background:#000;color:#fff;font:17px/1.6 "Open Sans","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Pixelify Sans","Segoe UI",sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,60px)}h2{font-size:clamp(30px,3.6vw,42px)}h3{font-size:22px;font-weight:500}
+p{margin:0;max-width:64ch}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+nav,section,footer{padding-inline:max(20px,calc((100vw - 1200px)/2))}
+section{padding-block:clamp(56px,7vw,104px)}
+.dim{color:#a9a9a9}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;padding-block:14px;position:relative;z-index:2}
+nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+nav b{font:600 22px "Pixelify Sans",sans-serif;margin-right:auto}
+.btn{display:inline-block;background:#fff;color:#000;font-weight:700;text-decoration:none;padding:13px 24px;box-shadow:0 5px #8a8a8a;clip-path:polygon(4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% + 5px),0 calc(100% + 5px),0 4px,4px 4px)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px #8a8a8a}
+#top{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding-block:24px 72px;overflow:clip}
+#top p{font-size:19px;margin:20px 0 30px;max-width:44ch}
+#top small{display:block;margin-top:20px;font-size:14px}
+.ghost{position:relative}
+.ghost svg{display:block;width:100%;max-width:540px;margin-inline:auto;overflow:visible}
+.sweep{animation:sweep 2.4s cubic-bezier(.6,0,.3,1) 1 both}
+@keyframes sweep{0%{transform:translateY(-230px)}55%{transform:translateY(150px)}100%{transform:none}}
+.white{background:#fff;color:#000}
+.white .dim{color:#555}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:44px 0 32px}
+.nums b{display:block;font:600 clamp(56px,8vw,104px)/1 "Pixelify Sans",sans-serif;margin-bottom:10px}
+.bar{display:flex;height:34px;margin:34px 0 12px;border:2px solid #000}
+.bar i{display:block}.bar i:nth-child(1){background:#000}.bar i:nth-child(2){background:repeating-linear-gradient(135deg,#000 0 3px,#fff 3px 8px)}
+.shot{margin:0}.shot img{display:block;width:100%;height:auto;border:1px solid #333}
+.shot figcaption{font-size:14px;color:#a9a9a9;margin-top:12px}
+.pair{display:grid;grid-template-columns:1fr 1.7fr;gap:56px;align-items:center}
+.pair+.pair{margin-top:96px}.pair.flip{grid-template-columns:1.7fr 1fr}
+.pair h2{margin-bottom:18px}.pair p+p{margin-top:14px}
+dl{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px;margin:40px 0 0}
+dl div{border-top:1px solid #3a3a3a;padding:22px 0 26px}
+dd{margin:8px 0 0;color:#bdbdbd}dt{font:500 22px/1.2 "Pixelify Sans",sans-serif}
+ul{padding-left:1.1em;margin:0}li{margin:7px 0;max-width:68ch}
+ul{list-style:square}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}.two h2{margin-bottom:22px}
+ol{margin:0;padding-left:1.3em}ol li::marker{font-weight:700}
+.log{display:grid;grid-template-columns:190px 1fr;gap:8px 40px;border-top:1px solid #3a3a3a;padding:28px 0}
+.log time{color:#a9a9a9}.log h3{margin-bottom:10px}.log:first-of-type{margin-top:40px}
+footer{border-top:1px solid #3a3a3a;padding-block:32px;font-size:14px;color:#a9a9a9}
+@media(max-width:820px){
+ #top,.pair,.pair.flip,.two,dl{grid-template-columns:minmax(0,1fr)}
+ #top{padding-top:0;gap:12px}.ghost{order:-1}.ghost svg{max-width:280px}
+ .pair.flip .shot{order:1}.pair{gap:28px}.pair+.pair{margin-top:72px}
+ .nums{grid-template-columns:1fr;gap:28px}.log{grid-template-columns:1fr}
+ nav{gap:0 18px}nav b{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.sweep{animation:none}html{scroll-behavior:auto}}
+.windows{display:grid;grid-template-columns:1fr;gap:18px}.windows img{display:block;width:100%;height:auto;border:1px solid #555}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:44px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;margin:0}.steps li::before{content:counter(s);display:block;font:600 clamp(56px,8vw,96px)/1 "Pixelify Sans",sans-serif;margin-bottom:12px}
+@media(max-width:820px){.steps{grid-template-columns:1fr;gap:28px}#top .windows{order:1}}
+</style>
+</head>
+<body>
+<nav><b>Ghost Scan</b><a href="#checks">What it checks</a><a href="#report">The report</a><a href="#updates">Updates</a><a href="https://jxbu67.github.io/ghost-analyzer/">Ghost Analyzer</a></nav>
+
+<section id="top">
+  <div>
+    <h1>One pin, one full scan for Minecraft cheats</h1>
+    <p>Staff give a player a pin. Ghost Scan checks the mods, the running game and the PC around it once, then sends staff the report.</p>
+    <a class="btn" href="https://ghost-analyzer.ghostanalyzer.workers.dev/">I have a pin</a>
+    <small class="dim">Windows 64-bit. Minecraft Java 1.20.1 and later.<br><span id="latest"></span></small>
+  </div>
+  <div class="windows"><img src="assets/consent.png" width="640" height="600" alt="Ghost Scan asks the player to allow the scan and lists what is checked and what is sent"></div>
+</section>
+
+<section class="white">
+  <h2>How it works</h2>
+  <ol class="steps"><li>Staff create a pin for the player.</li><li>The player opens Ghost Scan, enters the pin, reads what is checked and agrees.</li><li>It scans once and sends the report to staff. If Minecraft is open, it watches for two more minutes first. Nothing is installed.</li></ol>
+</section>
+
+<section id="checks" style="background:#111">
+  <h2>Everything in one scan</h2>
+  <dl>
+    <div><dt>Mods and game files</dt><dd>Every mod, plus configs, resource packs, scripts, libraries and Minecraft's own file.</dd></div>
+    <div><dt>Java options</dt><dd>JVM arguments, launcher settings and agents that could load a cheat before the game opens.</dd></div>
+    <div><dt>Running game</dt><dd>What Minecraft has really loaded, compared with the files on disk.</dd></div>
+    <div><dt>Game memory</dt><dd>Code that was injected, downloaded or decrypted, and mods whose file has been deleted.</dd></div>
+    <div><dt>Programs, drivers and devices</dt><dd>Injectors, clickers, macro scripts, risky drivers and boards that pose as a mouse. The memory of unsigned programs is read too.</dd></div>
+    <div><dt>Deleted files and traces</dt><dd>Known cheat tools that were downloaded or ran before, recently deleted code and signs of a clean-up.</dd></div>
+    <div><dt>Mouse clicks</dt><dd>Click rhythms that no hand can keep. Only clicks in the game are timed.</dd></div>
+    <div><dt>Known ghost clients</dt><dd>Vape, Doomsday, Raven, Novoware and MogDive are recognized by what is inside, so renaming the file doesn't help them.</dd></div>
+  </dl>
+</section>
+
+<section id="report"><div class="two">
+  <div><h2>What staff receive</h2><ul>
+    <li>Files and programs that look like cheats, with the folder and the reason.</li>
+    <li>The names of the player's mods, and whether Modrinth knows them.</li>
+    <li>The Minecraft name from the game log, the Windows version and whether the game was open.</li>
+    <li>The Java options Minecraft was started with, and how each part of the scan went.</li>
+  </ul></div>
+  <div><h2>What they don't</h2><ul>
+    <li>Files, passwords, chat and screenshots are not sent.</li>
+    <li>The Windows user name and PC name are removed.</li>
+    <li>Only the staff member who made the pin and the owner of the pin server can read the report. It is deleted after 30 days or earlier.</li>
+    <li>Fingerprints of the mod files go to Modrinth to see if they are official.</li>
+  </ul></div>
+</div></section>
+
+<section class="white"><div class="two">
+  <div><h2>For players</h2><ul>
+    <li>Only enter a pin from staff you know. Staff never need your password.</li>
+    <li>Nothing is scanned before you agree, and you can stop the scan at any time.</li>
+    <li>You can save a copy of what was sent.</li>
+    <li>Windows may warn that the publisher is unknown, because the program isn't signed.</li>
+  </ul></div>
+  <div><h2>For staff</h2><ul>
+    <li>You need a key from the owner to create pins.</li>
+    <li>A finding is a clue to check. It does not prove that someone cheated.</li>
+    <li>A clean report does not prove the opposite. New cheats, hidden drivers and a second computer can be missed, and a skilled cheater could fake a report.</li>
+    <li>Ghost Scan is new. It has not been tested on a real Windows PC or with Minecraft open yet.</li>
+  </ul></div>
+</div></section>
+
+<section><div class="pair">
+  <div><h2>Got a pin from staff?</h2><p class="dim">Download Ghost Scan from the player page. Leave Minecraft open if you are playing.</p><p style="margin-top:26px"><a class="btn" href="https://ghost-analyzer.ghostanalyzer.workers.dev/">Open the player page</a></p>
+  <p class="dim" style="margin-top:26px">Want to check your own mods? <a href="https://jxbu67.github.io/ghost-analyzer/">Ghost Analyzer</a> does that without a pin.</p></div>
+  <figure class="shot"><img src="assets/pin.png" width="640" height="460" alt="Ghost Scan asks for the pin" loading="lazy" style="max-width:640px"></figure>
+</div></section>
+
+<section id="updates" style="background:#111"><h2>Updates</h2><div id="log"></div><noscript>The update list needs JavaScript.</noscript></section>
+
+<footer>Ghost Scan is not affiliated with Mojang or Microsoft.</footer>
+<script src="updates.js"></script>
+<script>{
+  const day = d => new Date(d + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text ?? "" });
+  document.getElementById("latest").textContent = "Last updated " + day(UPDATES[0].date) + ".";
+  for (const u of UPDATES) {
+    const row = el("article"), body = el("div"), list = el("ul"), when = el("time", day(u.date));
+    row.className = "log"; when.dateTime = u.date;
+    list.append(...u.items.map(i => el("li", i)));
+    body.append(el("h3", u.title), list); row.append(when, body);
+    document.getElementById("log").append(row);
+  }
+}</script>
+</body>
+</html>
