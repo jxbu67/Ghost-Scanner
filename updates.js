@@ -1,5 +1,8 @@
 // The page reads its updates from this file. Add one entry at the top of UPDATES. Newest first.
 const UPDATES = [
+  { date: "2027-01-01", title: "Aim assist, printers and macros", items: [
+    "Mods that lock your aim onto an entity are now High.",
+    "Block printers, bridging helpers, elytra bouncing, and spell or click macros are marked Review."] },
   { date: "2027-01-01", title: "Walking bots, combat code and hidden timers", items: [
     "Mods that walk and turn by themselves are marked Review.",
     "Mods that rewrite the game's combat code or change hidden game timers are marked Review.",
