@@ -1,5 +1,9 @@
 // The page reads its updates from this file. Add one entry at the top of UPDATES. Newest first.
 const UPDATES = [
+  { date: "2027-01-01", title: "Cheat feature lists, scaffold and snap tap", items: [
+    "A mod whose code lists several features that only cheats have is now High.",
+    "Mods that place blocks by themselves are marked Review.",
+    "Ghost Scan knows the names of snap tap and null movement tools."] },
   { date: "2027-01-01", title: "Damaged files and cut-up cheats", items: [
     "Mod files that are damaged on purpose, but still load in Java, are now read in full.",
     "Cheats that are cut into many tiny classes are put together again before they are judged.",
