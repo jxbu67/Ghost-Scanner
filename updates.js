@@ -1,5 +1,9 @@
 // The page reads its updates from this file. Add one entry at the top of UPDATES. Newest first.
 const UPDATES = [
+  { date: "2027-01-01", title: "Walking bots, combat code and hidden timers", items: [
+    "Mods that walk and turn by themselves are marked Review.",
+    "Mods that rewrite the game's combat code or change hidden game timers are marked Review.",
+    "Fewer false flags on normal mods."] },
   { date: "2027-01-01", title: "Cheat feature lists, scaffold and snap tap", items: [
     "A mod whose code lists several features that only cheats have is now High.",
     "Mods that place blocks by themselves are marked Review.",
