@@ -1,5 +1,8 @@
 // The page reads its updates from this file. Add one entry at the top of UPDATES. Newest first.
 const UPDATES = [
+  { date: "2027-01-01", title: "More auto clickers and auto totems", items: [
+    "Auto clickers that use the game's own attack function are found, and so are auto totems that look for the totem's effect instead of its name.",
+    "This is the same scanner as in the newest Ghost Analyzer."] },
   { date: "2027-01-01", title: "Hidden Java agents", items: [
     "Mods that build and start their own Java agent are marked Review."] },
   { date: "2027-01-01", title: "Water bucket saves", items: [
