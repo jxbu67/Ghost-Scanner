@@ -1,5 +1,7 @@
 // The page reads its updates from this file. Add one entry at the top of UPDATES. Newest first.
 const UPDATES = [
+  { date: "2027-01-01", title: "Hidden Java agents", items: [
+    "Mods that build and start their own Java agent are marked Review."] },
   { date: "2027-01-01", title: "Water bucket saves", items: [
     "Mods that place a water bucket for you when you fall are now High."] },
   { date: "2027-01-01", title: "Hidden controls in cut-up cheats", items: [
