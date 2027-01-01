@@ -1,5 +1,7 @@
 // The page reads its updates from this file. Add one entry at the top of UPDATES. Newest first.
 const UPDATES = [
+  { date: "2027-01-01", title: "Hidden controls in cut-up cheats", items: [
+    "Cheats that were cut into small pieces are now also found when they hide how they control the game."] },
   { date: "2027-01-01", title: "Cut-up cheats and NeoForge", items: [
     "Cheats whose code was cut into separate small pieces are read together again.",
     "NeoForge mods that act on every game tick are recognized better."] },
