@@ -1,5 +1,9 @@
 // The page reads its updates from this file. Add one entry at the top of UPDATES. Newest first.
 const UPDATES = [
+  { date: "2027-01-01", title: "Several mods at once", items: [
+    "Ghost Scan now reads several mod files at the same time.",
+    "Mods that play for you in many ways are High.",
+    "Mods that hide your mods from servers, keep items in closed menus, stop hits that would miss, or hold back network messages are marked Review."] },
   { date: "2027-01-01", title: "No slowdown and menu walking", items: [
     "Mods that stop the game from slowing you down are marked Review.",
     "Finds more mods that let you walk while a menu is open or place blocks by themselves."] },
