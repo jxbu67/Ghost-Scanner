@@ -1,5 +1,7 @@
 // The page reads its updates from this file. Add one entry at the top of UPDATES. Newest first.
 const UPDATES = [
+  { date: "2027-01-01", title: "Water bucket saves", items: [
+    "Mods that place a water bucket for you when you fall are now High."] },
   { date: "2027-01-01", title: "Hidden controls in cut-up cheats", items: [
     "Cheats that were cut into small pieces are now also found when they hide how they control the game."] },
   { date: "2027-01-01", title: "Cut-up cheats and NeoForge", items: [
