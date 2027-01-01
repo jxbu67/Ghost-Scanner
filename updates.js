@@ -1,5 +1,7 @@
 // The page reads its updates from this file. Add one entry at the top of UPDATES. Newest first.
 const UPDATES = [
+  { date: "2027-01-01", title: "Cheats that hide their game calls", items: [
+    "Cheats that hide how they call the game are now High instead of Review."] },
   { date: "2027-01-01", title: "Results go to staff only", items: [
     "The results are shown only to staff on the staff page. Players are told this before they agree.",
     "The button to save a copy of the report is gone from the player's program."] },
