@@ -1,5 +1,8 @@
 // The page reads its updates from this file. Add one entry at the top of UPDATES. Newest first.
 const UPDATES = [
+  { date: "2027-01-01", title: "No slowdown and menu walking", items: [
+    "Mods that stop the game from slowing you down are marked Review.",
+    "Finds more mods that let you walk while a menu is open or place blocks by themselves."] },
   { date: "2027-01-01", title: "Fall savers, dodging and fake clicks", items: [
     "Mods that break your fall, move you out of danger, let you walk while a menu is open or send made-up mouse clicks are marked Review."] },
   { date: "2027-01-01", title: "Invisible-block X-ray", items: [
