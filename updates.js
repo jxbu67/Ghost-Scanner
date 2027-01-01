@@ -1,5 +1,7 @@
 // The page reads its updates from this file. Add one entry at the top of UPDATES. Newest first.
 const UPDATES = [
+  { date: "2027-01-01", title: "Fall savers, dodging and fake clicks", items: [
+    "Mods that break your fall, move you out of danger, let you walk while a menu is open or send made-up mouse clicks are marked Review."] },
   { date: "2027-01-01", title: "Invisible-block X-ray", items: [
     "Mods that can make whole blocks invisible are marked Review, because that can work like X-ray."] },
   { date: "2027-01-01", title: "Aim assist, printers and macros", items: [
