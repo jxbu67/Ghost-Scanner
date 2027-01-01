@@ -1,5 +1,8 @@
 // The page reads its updates from this file. Add one entry at the top of UPDATES. Newest first.
 const UPDATES = [
+  { date: "2027-01-01", title: "Results go to staff only", items: [
+    "The results are shown only to staff on the staff page. Players are told this before they agree.",
+    "The button to save a copy of the report is gone from the player's program."] },
   { date: "2027-01-01", title: "More auto clickers and auto totems", items: [
     "Auto clickers that use the game's own attack function are found, and so are auto totems that look for the totem's effect instead of its name.",
     "This is the same scanner as in the newest Ghost Analyzer."] },

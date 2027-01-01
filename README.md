@@ -23,7 +23,7 @@ Always download it from the player page. A copy from anywhere else does not know
 
 ## The report
 
-Staff receive files and programs that look like cheats, the names of the player's mods, the Minecraft name, the Windows version, the Java options Minecraft was started with, whether the game was open and how each part of the scan went. Files, passwords, chat and screenshots are not sent, and the Windows user name and PC name are removed. Reports are deleted after 30 days or earlier.
+Only staff see the results. They are not shown to the player. Staff receive files and programs that look like cheats, the names of the player's mods, the Minecraft name, the Windows version, the Java options Minecraft was started with, whether the game was open and how each part of the scan went. Files, passwords, chat and screenshots are not sent, and the Windows user name and PC name are removed. Reports are deleted after 30 days or earlier.
 
 ## Good to know
 
