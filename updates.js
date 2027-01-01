@@ -1,5 +1,8 @@
 // The page reads its updates from this file. Add one entry at the top of UPDATES. Newest first.
 const UPDATES = [
+  { date: "2027-01-01", title: "Ore search, player pointers and auto clickers", items: [
+    "Mods that search for ores around you or point to other players are marked Review.",
+    "Mods that click a mouse key at a speed that can be set are now High."] },
   { date: "2027-01-01", title: "Several mods at once", items: [
     "Ghost Scan now reads several mod files at the same time.",
     "Mods that play for you in many ways are High.",
